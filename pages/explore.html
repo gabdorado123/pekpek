@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>Explore Items | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar (Borrower Workspace) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/index.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <nav class="app-nav-links" aria-label="Main navigation">
+        <a href="pages/explore.html" class="app-nav-item active">Browse</a>
+        <a href="pages/bookings.html" class="app-nav-item">My bookings</a>
+        <a href="pages/messages.html" class="app-nav-item">Messages</a>
+        <a href="pages/lender-items.html" class="app-nav-item">My listings</a>
+      </nav>
+
+      <div class="app-nav-right">
+        <!-- Help Dropdown / Popover -->
+        <div class="help-menu-wrapper">
+          <button type="button" id="helpBtn" class="nav-help-btn" aria-expanded="false" aria-controls="helpPopover">
+            Help
+          </button>
+
+          <div id="helpPopover" class="help-popover hidden" role="dialog" aria-label="How borrowing works">
+            <div class="help-popover-header">
+              <h2 class="guide-title">How borrowing works</h2>
+              <button type="button" id="closeHelpBtn" class="close-help-btn" aria-label="Close help">&times;</button>
+            </div>
+
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h3>1. Choose an item</h3>
+                <p>Check the description and lender reviews.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>2. Book your dates</h3>
+                <p>See the total before you confirm.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>3. Meet and return</h3>
+                <p>Keep the exchange on campus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="pages/notifications.html" class="nav-notif-link">Notifications</a>
+        <a href="pages/profile.html" class="user-pill" id="navUserBadge">Gabriel D.</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="explore-main">
+    <div class="explore-container">
+
+      <!-- Page Greeting & Campus Filter -->
+      <section class="explore-header">
+        <div>
+          <h1 class="explore-title">What do you need for class?</h1>
+          <p class="greeting-sub">Browse verified student listings across RTU campuses.</p>
+        </div>
+
+        <div class="explore-header-controls">
+          <label for="campusFilter" class="sr-only">Filter by campus</label>
+          <select id="campusFilter" class="campus-select">
+            <option value="all">All campuses</option>
+            <option value="Pasig Campus" selected>RTU - Pasig Campus</option>
+            <option value="Boni Campus">RTU - Boni Campus</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Search & Category Filter Row -->
+      <section class="explore-filters-section">
+        <div class="search-bar-row">
+          <label for="searchInput" class="sr-only">Search items</label>
+          <input
+            type="search"
+            id="searchInput"
+            class="explore-search-input"
+            placeholder="Search chargers, calculators, drafting tools..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="category-pills-row" id="categoryPills" role="tablist" aria-label="Item categories">
+          <button type="button" class="category-pill active" data-category="all">All items</button>
+          <button type="button" class="category-pill" data-category="IT & Tech">IT &amp; Tech</button>
+          <button type="button" class="category-pill" data-category="Calculators & Tools">Calculators &amp; Tools</button>
+          <button type="button" class="category-pill" data-category="Lab & Engineering">Lab &amp; Engineering</button>
+        </div>
+
+        <p class="results-summary" id="resultsSummary">Showing available items</p>
+      </section>
+
+      <!-- Listings Feed -->
+      <section class="explore-results-section">
+        <div id="itemsList" class="items-list">
+          <!-- Rendered dynamically by explore.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; RTU student community</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/explore.js"></script>
+  <script src="scripts/nav-drawer.js"></script>
+</body>
+</html>

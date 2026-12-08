@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>Booking Details | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/index.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <nav class="app-nav-links" aria-label="Main navigation">
+        <a href="pages/explore.html" class="app-nav-item active">Browse</a>
+        <a href="pages/bookings.html" class="app-nav-item">My bookings</a>
+        <a href="pages/messages.html" class="app-nav-item">Messages</a>
+        <a href="pages/lender-items.html" class="app-nav-item">My listings</a>
+      </nav>
+
+      <div class="app-nav-right">
+        <!-- Help Dropdown / Popover -->
+        <div class="help-menu-wrapper">
+          <button type="button" id="helpBtn" class="nav-help-btn" aria-expanded="false" aria-controls="helpPopover">
+            Help
+          </button>
+
+          <div id="helpPopover" class="help-popover hidden" role="dialog" aria-label="How borrowing works">
+            <div class="help-popover-header">
+              <h2 class="guide-title">How borrowing works</h2>
+              <button type="button" id="closeHelpBtn" class="close-help-btn" aria-label="Close help">&times;</button>
+            </div>
+
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h3>1. Choose an item</h3>
+                <p>Check the description and lender reviews.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>2. Book your dates</h3>
+                <p>See the total before you confirm.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>3. Meet and return</h3>
+                <p>Keep the exchange on campus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="pages/notifications.html" class="nav-notif-link">Notifications</a>
+        <a href="pages/profile.html" class="user-pill" id="navUserBadge">Gabriel D.</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="explore-main">
+    <div class="explore-container">
+
+      <!-- Back Button Row -->
+      <div class="back-row">
+        <a href="pages/item-details.html?id=1" id="backToItemBtn" class="btn btn-outline btn-back">Back to item</a>
+      </div>
+
+      <!-- Page Title & Step Indicator -->
+      <div class="booking-page-header">
+        <h1 class="booking-page-title">Booking details</h1>
+        <p class="booking-stepper">
+          <span id="step1Label" class="step-active">1. Dates &amp; meetup</span>
+          <span class="step-divider">/</span>
+          <span id="step2Label" class="step-inactive">2. Confirmation</span>
+        </p>
+      </div>
+
+      <!-- Alert Box -->
+      <div id="bookingAlert" class="alert-box hidden"></div>
+
+      <!-- Two-Column Booking Layout -->
+      <section class="booking-grid">
+
+        <!-- Left Column: Dates & Meetup Form Card -->
+        <div class="booking-form-card" id="bookingFormCard">
+          <form id="bookingForm" novalidate>
+            <h2 class="booking-section-heading">When do you need it?</h2>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="pickupDate">Pick-up date &amp; time</label>
+                <div class="datetime-pair">
+                  <input type="date" id="pickupDate" name="pickupDate" value="2026-04-21" required />
+                  <input type="time" id="pickupTime" name="pickupTime" value="16:00" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="returnDate">Return date &amp; time</label>
+                <div class="datetime-pair">
+                  <input type="date" id="returnDate" name="returnDate" value="2026-04-24" required />
+                  <input type="time" id="returnTime" name="returnTime" value="16:00" required />
+                </div>
+              </div>
+            </div>
+
+            <p class="booking-field-hint" id="durationHint">
+              3 days &middot; Return by Friday, as requested by the lender.
+            </p>
+
+            <div class="booking-divider"></div>
+
+            <h2 class="booking-section-heading">Where will you meet?</h2>
+
+            <div class="form-group">
+              <label for="meetupLocation">Campus meetup location</label>
+              <select id="meetupLocation" name="meetupLocation" required>
+                <option value="Javier Building · Pasig Campus" selected>Javier Building &middot; Pasig Campus</option>
+                <option value="CBA Building Lobby · Pasig Campus">CBA Building Lobby &middot; Pasig Campus</option>
+                <option value="University Library Entrance · Pasig Campus">University Library Entrance &middot; Pasig Campus</option>
+                <option value="Main Gate Guardhouse · Pasig Campus">Main Gate Guardhouse &middot; Pasig Campus</option>
+                <option value="SNAGAH Building · Boni Campus">SNAGAH Building &middot; Boni Campus</option>
+                <option value="MAB Lobby · Boni Campus">MAB Lobby &middot; Boni Campus</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="meetupNote">Exact spot or note to lender <span class="optional-tag">(optional)</span></label>
+              <input
+                type="text"
+                id="meetupNote"
+                name="meetupNote"
+                placeholder="e.g. Ground floor benches near the stairs"
+              />
+            </div>
+
+            <p class="booking-field-hint" id="lenderMeetupHint">
+              Meet in a public area. Message Aleck to agree on the exact spot.
+            </p>
+          </form>
+        </div>
+
+        <!-- Step 2 Confirmation View (Hidden until confirmed) -->
+        <div class="booking-form-card hidden" id="bookingConfirmedCard">
+          <span class="confirm-badge">REQUEST SENT</span>
+          <h2 class="booking-section-heading">Your booking request is pending approval</h2>
+          <p class="confirm-desc" id="confirmDescText">
+            Aleck E. has been notified of your request. Once approved, coordinate your meetup inside the campus.
+          </p>
+
+          <div class="confirm-details-box">
+            <div class="confirm-row">
+              <span>Reference ID</span>
+              <strong id="confirmRefId">#CH-20260421</strong>
+            </div>
+            <div class="confirm-row">
+              <span>Pick-up</span>
+              <strong id="confirmPickupText">21 April 2026 &middot; 4:00 PM</strong>
+            </div>
+            <div class="confirm-row">
+              <span>Return</span>
+              <strong id="confirmReturnText">24 April 2026 &middot; 4:00 PM</strong>
+            </div>
+            <div class="confirm-row">
+              <span>Meetup location</span>
+              <strong id="confirmLocationText">Javier Building &middot; Pasig Campus</strong>
+            </div>
+            <div class="confirm-row">
+              <span>Total payable on meetup</span>
+              <strong id="confirmTotalText">&#8369;150.00</strong>
+            </div>
+          </div>
+
+          <div class="confirm-actions">
+            <a href="pages/bookings.html" class="btn btn-primary btn-confirm-nav">Go to My bookings</a>
+            <a href="pages/messages.html?to=Aleck%20E.&item=1" id="confirmMessageBtn" class="btn btn-outline btn-confirm-nav">Message lender</a>
+          </div>
+        </div>
+
+        <!-- Right Column: Your Booking Summary Card -->
+        <aside class="booking-summary-sidebar">
+          <div class="booking-summary-card">
+            <h2 class="summary-card-title">Your booking</h2>
+
+            <div class="summary-item-preview">
+              <img
+                id="summaryItemImage"
+                src="assets/loq-charger.png"
+                alt="LOQ Charger 170W"
+                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22160%22 viewBox=%220 0 220 160%22><rect width=%22220%22 height=%22160%22 fill=%22%23FFFFFF%22/><rect x=%2265%22 y=%2246%22 width=%2290%22 height=%2252%22 rx=%226%22 fill=%22%231E293B%22/><path d=%22M35 72 H65 M155 72 H185%22 stroke=%22%23334155%22 stroke-width=%226%22 stroke-linecap=%22round%22/></svg>';"
+              />
+            </div>
+
+            <h3 class="summary-item-name" id="summaryItemTitle">LOQ Charger 170W</h3>
+
+            <div class="summary-breakdown">
+              <div class="summary-line">
+                <span>Daily rate</span>
+                <strong id="summaryDailyRate">&#8369;50.00</strong>
+              </div>
+
+              <div class="summary-line">
+                <span>Duration</span>
+                <strong id="summaryDuration">3 days</strong>
+              </div>
+            </div>
+
+            <div class="summary-total-box">
+              <span class="total-label">Total</span>
+              <strong class="total-amount" id="summaryTotal">&#8369;150.00</strong>
+            </div>
+
+            <p class="booking-helper-note" id="summaryFooterNote">
+              Review your dates and meetup location before confirming.
+            </p>
+
+            <button type="submit" form="bookingForm" id="confirmBookingBtn" class="btn btn-primary">
+              Confirm booking
+            </button>
+          </div>
+        </aside>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; RTU student community</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/verify-check.js"></script>
+  <script src="scripts/book-item.js"></script>
+  <script src="scripts/nav-drawer.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>Add a New Item | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar (Lender Workspace) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/lender-overview.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <nav class="app-nav-links" aria-label="Lender navigation">
+        <a href="pages/lender-overview.html" class="app-nav-item">Overview</a>
+        <a href="pages/lender-items.html" class="app-nav-item active">My items</a>
+        <a href="pages/lender-bookings.html" class="app-nav-item">Bookings</a>
+        <a href="pages/lender-messages.html" class="app-nav-item">Messages</a>
+      </nav>
+
+      <div class="app-nav-right">
+        <a href="pages/explore.html" class="btn btn-outline btn-role-switch">Borrower view</a>
+
+        <!-- Help Dropdown / Popover -->
+        <div class="help-menu-wrapper">
+          <button type="button" id="helpBtn" class="nav-help-btn" aria-expanded="false" aria-controls="helpPopover">
+            Help
+          </button>
+
+          <div id="helpPopover" class="help-popover hidden" role="dialog" aria-label="How lending works">
+            <div class="help-popover-header">
+              <h2 class="guide-title">How lending works</h2>
+              <button type="button" id="closeHelpBtn" class="close-help-btn" aria-label="Close help">&times;</button>
+            </div>
+
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h3>1. List your item</h3>
+                <p>Add clear photos, condition notes, and a fair daily rate.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>2. Approve booking requests</h3>
+                <p>Review the borrower's dates and confirm a campus spot.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>3. Hand over &amp; collect</h3>
+                <p>Inspect the item together on campus during pickup and return.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="pages/lender-notifications.html" class="nav-notif-link">Notifications</a>
+        <a href="pages/lender-profile.html" class="user-pill" id="navLenderBadge">Aleck E.</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="explore-main">
+    <div class="explore-container">
+
+      <!-- Back Button Row -->
+      <div class="back-row">
+        <a href="pages/lender-items.html" class="btn btn-outline btn-back">Back to my items</a>
+      </div>
+
+      <!-- Page Header -->
+      <section class="lender-form-header">
+        <h1 class="explore-title">Add a new item</h1>
+        <p class="greeting-sub">Start with the basics. You can save a draft and finish later.</p>
+      </section>
+
+      <!-- Feedback Alert Box -->
+      <div id="addItemAlert" class="alert-box hidden"></div>
+
+      <!-- Two-Column Add Item Form Layout -->
+      <section class="lender-item-form-grid">
+
+        <!-- Left Card: Item Details Form -->
+        <div class="lender-form-card">
+          <form id="addItemForm" novalidate>
+            <div class="form-group">
+              <label for="itemNameInput">Item name</label>
+              <input
+                type="text"
+                id="itemNameInput"
+                name="title"
+                placeholder="e.g. Scientific calculator"
+                required
+              />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="dailyPriceInput">Daily rental price (&#8369;)</label>
+                <input
+                  type="number"
+                  id="dailyPriceInput"
+                  name="dailyPrice"
+                  placeholder="e.g. 50.00"
+                  min="1"
+                  step="0.01"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="itemCategorySelect">Category</label>
+                <select id="itemCategorySelect" name="category" required>
+                  <option value="" disabled selected>Choose a category</option>
+                  <option value="IT & Tech">IT &amp; Tech</option>
+                  <option value="Textbooks">Textbooks</option>
+                  <option value="Lab & Engineering">Lab &amp; Engineering</option>
+                  <option value="Calculators & Tools">Calculators &amp; Tools</option>
+                  <option value="PE & Events">PE &amp; Events</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="itemDescriptionInput">Description</label>
+              <textarea
+                id="itemDescriptionInput"
+                name="description"
+                rows="3"
+                placeholder="Describe the condition, included parts, and return requirements."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="itemCampusSelect">Campus</label>
+              <select id="itemCampusSelect" name="campus" required>
+                <option value="Pasig Campus" selected>Pasig Campus</option>
+                <option value="Boni Campus">Boni Campus</option>
+              </select>
+            </div>
+
+            <div class="lender-form-actions">
+              <button type="submit" id="publishItemBtn" class="btn btn-primary btn-form-action">
+                Publish item
+              </button>
+              <button type="button" id="saveDraftBtn" class="btn btn-outline btn-form-action">
+                Save draft
+              </button>
+              <a href="pages/lender-items.html" class="btn btn-outline btn-form-action">
+                Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Card: Item Photo Upload & Guidelines -->
+        <aside class="lender-photo-card">
+          <h2 class="lender-card-title">Item photo</h2>
+
+          <!-- Hidden File Input -->
+          <input
+            type="file"
+            id="itemPhotoInput"
+            accept="image/jpeg,image/png"
+            class="hidden"
+          />
+
+          <!-- Dropzone / Upload Box -->
+          <div
+            id="photoUploadDropzone"
+            class="photo-upload-box"
+            role="button"
+            tabindex="0"
+            aria-label="Upload item photo"
+          >
+            <!-- Empty Placeholder State -->
+            <div id="photoEmptyState" class="photo-empty-state">
+              <p class="photo-empty-title">No photo added</p>
+              <p class="photo-empty-desc">
+                Add a clear photo before publishing. You can leave this empty in a draft.
+              </p>
+              <p class="photo-empty-meta">JPG or PNG &middot; up to 25 MB</p>
+              <span class="btn btn-outline btn-choose-photo">Choose photo</span>
+            </div>
+
+            <!-- Selected Image Preview State -->
+            <div id="photoPreviewState" class="photo-preview-state hidden">
+              <img id="itemPhotoPreviewImg" src="" alt="Uploaded item preview" />
+              <p class="photo-file-name" id="photoFileName">item-photo.jpg</p>
+            </div>
+          </div>
+
+          <!-- Change / Remove Photo Actions (Shown when image is selected) -->
+          <div id="photoEditActions" class="photo-edit-actions hidden">
+            <button type="button" id="changePhotoBtn" class="btn btn-outline btn-photo-sm">
+              Change photo
+            </button>
+            <button type="button" id="removePhotoBtn" class="btn btn-danger-outline btn-photo-sm">
+              Remove
+            </button>
+          </div>
+
+          <div class="publish-checklist">
+            <h3 class="publish-checklist-title">Before you publish</h3>
+            <p class="publish-checklist-desc">
+              Include an item name, daily price, description, and photo. Be honest about wear and missing parts.
+            </p>
+          </div>
+        </aside>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; Lender workspace</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/verify-check.js"></script>
+  <script src="scripts/lender-add-item.js"></script>
+  <script src="scripts/nav-drawer.js"></script>
+</body>
+</html>

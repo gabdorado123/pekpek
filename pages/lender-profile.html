@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>Lender Profile | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar (Lender Workspace) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/lender-overview.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <nav class="app-nav-links" aria-label="Lender navigation">
+        <a href="pages/lender-overview.html" class="app-nav-item">Overview</a>
+        <a href="pages/lender-items.html" class="app-nav-item">My items</a>
+        <a href="pages/lender-bookings.html" class="app-nav-item">Bookings</a>
+        <a href="pages/lender-messages.html" class="app-nav-item">Messages</a>
+      </nav>
+
+      <div class="app-nav-right">
+        <a href="pages/explore.html" class="btn btn-outline btn-role-switch">Borrower view</a>
+
+        <!-- Help Dropdown / Popover -->
+        <div class="help-menu-wrapper">
+          <button type="button" id="helpBtn" class="nav-help-btn" aria-expanded="false" aria-controls="helpPopover">
+            Help
+          </button>
+
+          <div id="helpPopover" class="help-popover hidden" role="dialog" aria-label="How lending works">
+            <div class="help-popover-header">
+              <h2 class="guide-title">How lending works</h2>
+              <button type="button" id="closeHelpBtn" class="close-help-btn" aria-label="Close help">&times;</button>
+            </div>
+
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h3>1. List your item</h3>
+                <p>Add clear photos, condition notes, and a fair daily rate.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>2. Approve booking requests</h3>
+                <p>Review the borrower's dates and confirm a campus spot.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>3. Hand over &amp; collect</h3>
+                <p>Inspect the item together on campus during pickup and return.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="pages/lender-notifications.html" class="nav-notif-link">Notifications</a>
+        <a href="pages/lender-profile.html" class="user-pill active" id="navLenderBadge">Aleck E.</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="explore-main">
+    <div class="explore-container">
+
+      <!-- Page Header -->
+      <section class="profile-page-header">
+        <h1 class="explore-title">Lender profile</h1>
+        <p class="greeting-sub">Your student details and verification, in one place.</p>
+      </section>
+
+      <!-- Feedback Alert Box -->
+      <div id="lenderProfileAlert" class="alert-box hidden"></div>
+
+      <!-- Two-Column Lender Profile Layout -->
+      <section class="profile-grid">
+
+        <!-- Left Column: Lender Summary Card -->
+        <aside class="profile-summary-card">
+          <div class="profile-identity">
+            <h2 class="profile-display-name" id="lenderFullName">Aleck E.</h2>
+            <p class="profile-course" id="lenderRoleLabel">RTU student</p>
+            <p class="profile-campus" id="lenderCampus">Pasig Campus</p>
+          </div>
+
+          <div class="profile-stats-list">
+            <div class="profile-stat-row">
+              <span>Trust score</span>
+              <strong id="lenderTrustScore">4.9 / 5</strong>
+            </div>
+
+            <div class="profile-stat-row">
+              <span>Rentals completed</span>
+              <strong id="lenderRentalsCount">12</strong>
+            </div>
+          </div>
+
+          <p class="profile-community-note">
+            Keep your details up to date to maintain a trusted campus community.
+          </p>
+
+          <button type="button" id="lenderLogoutBtn" class="btn btn-outline btn-logout">
+            Log out
+          </button>
+        </aside>
+
+        <!-- Right Column: Trust & Safety + Received Reviews -->
+        <div class="profile-details-card">
+          <h2 class="profile-section-title">Trust &amp; safety</h2>
+
+          <!-- Verification Item 1: RTU School ID -->
+          <div class="verification-row">
+            <div class="verification-info">
+              <h3 class="verification-item-title">RTU School ID</h3>
+              <p class="verification-item-sub">No school ID submission is on record.</p>
+            </div>
+            <span class="status-badge badge-pending">Not submitted</span>
+          </div>
+
+          <!-- Verification Item 2: Registration Form (Verified state matching Figma) -->
+          <div class="verification-box">
+            <div class="verification-box-header">
+              <div>
+                <h3 class="verification-item-title">Registration form</h3>
+                <p class="verification-alert-text" id="lenderRegStatusText">
+                  Not submitted
+                </p>
+              </div>
+              <span class="status-badge badge-pending" id="lenderRegBadge">Not submitted</span>
+            </div>
+
+            <p class="verification-box-desc" id="lenderRegDesc">
+              No registration form submission is on record.
+            </p>
+          </div>
+
+          <div class="profile-divider"></div>
+
+          <!-- Feedback from Borrowers Section -->
+          <div class="profile-lend-section">
+            <h3 class="profile-lend-title">Feedback from your borrowers</h3>
+            <p class="profile-lend-desc">
+              Your student verification is shared across borrowing and lending.
+            </p>
+            <button type="button" id="toggleReviewsBtn" class="btn btn-primary btn-start-lending">
+              View received reviews
+            </button>
+
+            <!-- Collapsible Received Reviews List -->
+            <div id="receivedReviewsDrawer" class="received-reviews-drawer hidden">
+              <div class="reviews-drawer-header">
+                <h4 class="reviews-drawer-title">Recent borrower feedback</h4>
+                <span class="reviews-drawer-avg" id="receivedReviewsAvg">4.9 avg rating</span>
+              </div>
+              <div id="receivedReviewsList" class="received-reviews-list">
+                <!-- Populated by lender-profile.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; Lender workspace</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/lender-profile.js"></script>
+  <script src="scripts/nav-drawer.js"></script>
+</body>
+</html>

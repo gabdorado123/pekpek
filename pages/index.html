@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>CampusHiram | RTU Student-to-Student Item Rental System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/index.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <div class="nav-links-group">
+        <a href="pages/index.html#about" class="nav-link">About</a>
+        <a href="pages/index.html#how-it-works" class="nav-link">How it works</a>
+        <a href="pages/index.html#features" class="nav-link">Features</a>
+        <a href="pages/index.html#rules" class="nav-link">Campus rules</a>
+      </div>
+
+      <div class="nav-auth-actions">
+        <a href="pages/login.html" class="nav-link">Sign in</a>
+        <a href="pages/register.html" class="btn btn-primary btn-nav">Create account</a>
+      </div>
+    </div>
+  </header>
+
+<!-- Hero Section with RTU Campus Background -->
+  <section class="landing-hero auth-bg">
+    <div class="hero-split">
+      <div class="hero-content">
+        <div class="hero-top-badge">
+          <span class="badge-dot"></span>
+          <span>EXCLUSIVE FOR RIZAL TECHNOLOGICAL UNIVERSITY</span>
+        </div>
+
+        <h1 class="hero-title">Need school tools or materials?<br />Borrow and rent on campus.</h1>
+
+        <p class="hero-subtitle">
+          A peer-to-peer rental platform where RTU students can safely borrow, lend, and track school supplies within the campus&mdash;without buying items they only need temporarily.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="pages/register.html" class="btn btn-primary btn-hero">Get started</a>
+          <a href="pages/explore.html" class="btn btn-outline-light btn-hero">Explore available items</a>
+        </div>
+
+        <div class="hero-divider"></div>
+
+        <div class="hero-highlights">
+          <span class="highlight-pill">&#10003; Verified RTU Students Only</span>
+          <span class="highlight-pill">&#10003; Pasig &amp; Boni Campuses</span>
+          <span class="highlight-pill">&#10003; Tracked Return Schedules</span>
+        </div>
+      </div>
+
+      <div class="hero-logo-side">
+        <img
+          src="assets/rtu-logo.png"
+          alt="Rizal Technological University Official Seal"
+          class="hero-rtu-seal"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Sections -->
+  <main class="landing-main">
+
+    <!-- About / Problem & Solution -->
+    <section id="about" class="landing-section">
+      <div class="section-container">
+        <div class="section-header">
+          <p class="section-eyebrow">WHY CAMPUSHIRAM</p>
+          <h2 class="section-title">Organized campus borrowing, built for RTU</h2>
+          <p class="section-desc">
+            Students often need specific tools, gadgets, or class materials on short notice. Relying on informal Facebook group posts leaves no proper record of agreements, return dates, or item conditions.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-box-card">
+            <span class="card-tag">01 &middot; ACCESSIBLE</span>
+            <h3>Borrow Instead of Buying</h3>
+            <p>
+              Search and book available school-related tools, books, and supplies from fellow RTU students for your preferred rental period.
+            </p>
+          </div>
+
+          <div class="info-box-card">
+            <span class="card-tag">02 &middot; AFFORDABLE</span>
+            <h3>Student-Friendly Pricing</h3>
+            <p>
+              Lenders can list their own belongings and set reasonable student rental rates—or offer items for temporary peer borrowing.
+            </p>
+          </div>
+
+          <div class="info-box-card">
+            <span class="card-tag">03 &middot; ACCOUNTABLE</span>
+            <h3>Trust &amp; Condition Tracking</h3>
+            <p>
+              Student verification, owner approvals, return schedule monitoring, and item condition reports help prevent lost or damaged belongings.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="landing-section section-alt">
+      <div class="section-container">
+        <div class="section-header">
+          <p class="section-eyebrow">WORKFLOW</p>
+          <h2 class="section-title">How CampusHiram works</h2>
+          <p class="section-desc">
+            A simple four-step process from account verification to returning your borrowed item.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="step-card">
+            <div class="step-badge">Step 01</div>
+            <h3>Verify Your RTU Account</h3>
+            <p>
+              Sign up using your <strong>@rtu.edu.ph</strong> email and upload your school ID and current registration form to unlock borrowing and lending.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-badge">Step 02</div>
+            <h3>Browse or List Items</h3>
+            <p>
+              Search item categories and rental rates, or post your own school supplies with photos, descriptions, and availability.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-badge">Step 03</div>
+            <h3>Request &amp; Meetup on Campus</h3>
+            <p>
+              Once the item owner approves your request, use in-platform messaging to agree on pickup times and an on-campus meetup spot.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-badge">Step 04</div>
+            <h3>Return &amp; Condition Check</h3>
+            <p>
+              Return the item on the agreed date in its original condition, log the return status, and build your student reputation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core System Functions -->
+    <section id="features" class="landing-section">
+      <div class="section-container">
+        <div class="section-header">
+          <p class="section-eyebrow">SYSTEM FUNCTIONS</p>
+          <h2 class="section-title">Everything you need in one platform</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature-card">
+            <h3>RTU Student Verification</h3>
+            <p>
+              Confirms RTU student affiliation via school email and valid ID / registration form upload before transactions take place.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Item Listing &amp; Management</h3>
+            <p>
+              Lenders can upload photos, set daily rental prices, write descriptions, and update item availability anytime.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Search &amp; Category Browsing</h3>
+            <p>
+              Quickly filter and find calculators, drafting tools, books, lab supplies, and gadgets available on your campus.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Borrowing Request Approval</h3>
+            <p>
+              Item owners review incoming requests and approve or reject bookings before any meetup is scheduled.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3>In-Platform Messaging</h3>
+            <p>
+              Built-in notifications and chat let borrowers and lenders coordinate pickup and return locations inside RTU.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Return &amp; Condition Reporting</h3>
+            <p>
+              Tracks active borrowing schedules and records whether items are returned in good condition or reported damaged/lost.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scope & Campus Rules -->
+    <section id="rules" class="landing-section section-alt">
+      <div class="section-container">
+        <div class="rules-banner">
+          <div class="rules-text">
+            <p class="section-eyebrow">CAMPUS GUIDELINES &amp; SCOPE</p>
+            <h2 class="section-title">Important rules for every transaction</h2>
+            <ul class="rules-list">
+              <li><strong>RTU Students Only:</strong> Only registered and verified RTU students can borrow or lend items on the platform.</li>
+              <li><strong>Owner Approval Required:</strong> An item can only be borrowed once the owner officially approves your request.</li>
+              <li><strong>In-Campus Meetups Only:</strong> CampusHiram does not handle physical delivery—students personally arrange pickup and return inside the campus.</li>
+              <li><strong>No Online Payment Processing:</strong> Rental fees (if applicable) are settled directly between students during meetup.</li>
+              <li><strong>No Permanent Buying or Selling:</strong> All listings are strictly for temporary borrowing and rental, and must be returned on time in original condition.</li>
+            </ul>
+          </div>
+
+          <div class="rules-cta-card">
+            <h3>Ready to join the RTU peer marketplace?</h3>
+            <p>Create an account with your RTU student email to start browsing or listing your extra school supplies.</p>
+            <div class="btn-stack">
+              <a href="pages/register.html" class="btn btn-primary">Create an account</a>
+              <a href="pages/login.html" class="btn btn-outline">Sign in to existing account</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; RTU student community</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

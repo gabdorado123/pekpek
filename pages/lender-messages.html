@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>Messages | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar (Lender Workspace) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/lender-overview.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <nav class="app-nav-links" aria-label="Lender navigation">
+        <a href="pages/lender-overview.html" class="app-nav-item">Overview</a>
+        <a href="pages/lender-items.html" class="app-nav-item">My items</a>
+        <a href="pages/lender-bookings.html" class="app-nav-item">Bookings</a>
+        <a href="pages/lender-messages.html" class="app-nav-item active">Messages</a>
+      </nav>
+
+      <div class="app-nav-right">
+        <a href="pages/explore.html" class="btn btn-outline btn-role-switch">Borrower view</a>
+
+        <!-- Help Dropdown / Popover -->
+        <div class="help-menu-wrapper">
+          <button type="button" id="helpBtn" class="nav-help-btn" aria-expanded="false" aria-controls="helpPopover">
+            Help
+          </button>
+
+          <div id="helpPopover" class="help-popover hidden" role="dialog" aria-label="How lending works">
+            <div class="help-popover-header">
+              <h2 class="guide-title">How lending works</h2>
+              <button type="button" id="closeHelpBtn" class="close-help-btn" aria-label="Close help">&times;</button>
+            </div>
+
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h3>1. List your item</h3>
+                <p>Add clear photos, condition notes, and a fair daily rate.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>2. Approve booking requests</h3>
+                <p>Review the borrower's dates and confirm a campus spot.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>3. Hand over &amp; collect</h3>
+                <p>Inspect the item together on campus during pickup and return.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="pages/lender-notifications.html" class="nav-notif-link">Notifications</a>
+        <a href="pages/lender-profile.html" class="user-pill" id="navLenderBadge">Aleck E.</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="explore-main">
+    <div class="explore-container">
+
+      <!-- Page Header -->
+      <section class="messages-page-header">
+        <h1 class="explore-title">Messages</h1>
+        <p class="greeting-sub">Coordinate your campus meetups securely.</p>
+      </section>
+
+      <!-- Two-Column Messaging Layout -->
+      <section class="messages-workspace">
+
+        <!-- Left Sidebar: Conversations List -->
+        <aside class="conversations-panel" aria-label="Conversations">
+          <h2 class="panel-heading">Conversations</h2>
+          <div id="conversationsList" class="conversations-list">
+            <!-- Rendered dynamically by lender-messages.js -->
+          </div>
+        </aside>
+
+        <!-- Right Panel: Active Chat Thread -->
+        <div class="chat-panel">
+          <!-- Thread Header -->
+          <div class="chat-header hidden" id="lenderChatHeader">
+            <div class="chat-recipient-info">
+              <h2 class="chat-recipient-name" id="chatBorrowerName"></h2>
+              <p class="chat-item-context" id="chatItemContext"></p>
+              <p class="chat-meetup-time" id="chatMeetupTime"></p>
+            </div>
+
+            <a href="pages/lender-bookings.html" id="viewBookingLink" class="btn btn-outline btn-view-booking">
+              View booking
+            </a>
+          </div>
+
+          <!-- Scrollable Chat Messages Area -->
+          <div id="chatMessagesStream" class="chat-messages-stream" aria-live="polite">
+            <!-- Message bubbles rendered dynamically by lender-messages.js -->
+          </div>
+
+          <!-- Message Composer Form -->
+          <form id="chatComposerForm" class="chat-composer hidden" autocomplete="off">
+            <label for="messageInput" class="sr-only">Write a message</label>
+            <input
+              type="text"
+              id="messageInput"
+              class="chat-input"
+              placeholder="See you at 4 PM."
+              required
+            />
+            <button type="submit" id="sendMessageBtn" class="btn btn-primary btn-send-msg">
+              Send
+            </button>
+          </form>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; Lender workspace</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/lender-messages.js"></script>
+  <script src="scripts/nav-drawer.js"></script>
+</body>
+</html>

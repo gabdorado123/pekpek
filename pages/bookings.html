@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>My Bookings | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/index.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <nav class="app-nav-links" aria-label="Main navigation">
+        <a href="pages/explore.html" class="app-nav-item">Browse</a>
+        <a href="pages/bookings.html" class="app-nav-item active">My bookings</a>
+        <a href="pages/messages.html" class="app-nav-item">Messages</a>
+        <a href="pages/lender-items.html" class="app-nav-item">My listings</a>
+      </nav>
+
+      <div class="app-nav-right">
+        <!-- Help Dropdown / Popover -->
+        <div class="help-menu-wrapper">
+          <button type="button" id="helpBtn" class="nav-help-btn" aria-expanded="false" aria-controls="helpPopover">
+            Help
+          </button>
+
+          <div id="helpPopover" class="help-popover hidden" role="dialog" aria-label="How borrowing works">
+            <div class="help-popover-header">
+              <h2 class="guide-title">How borrowing works</h2>
+              <button type="button" id="closeHelpBtn" class="close-help-btn" aria-label="Close help">&times;</button>
+            </div>
+
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h3>1. Choose an item</h3>
+                <p>Check the description and lender reviews.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>2. Book your dates</h3>
+                <p>See the total before you confirm.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>3. Meet and return</h3>
+                <p>Keep the exchange on campus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="pages/notifications.html" class="nav-notif-link">Notifications</a>
+        <a href="pages/profile.html" class="user-pill" id="navUserBadge">Gabriel D.</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="explore-main">
+    <div class="explore-container">
+
+      <!-- Global Feedback Alert -->
+      <div id="bookingsAlert" class="alert-box hidden"></div>
+
+      <!-- =====================================
+           VIEW 1: Default My Bookings List View
+           ===================================== -->
+      <div id="bookingsMainView">
+        <section class="bookings-page-header">
+          <h1 class="explore-title">My bookings</h1>
+          <p class="greeting-sub">Track your pending requests, campus pickups, returns, and completed rentals.</p>
+        </section>
+
+        <!-- Status Filter Tabs -->
+        <section class="bookings-tabs-row" id="bookingTabs" role="tablist" aria-label="Booking status filter">
+          <button type="button" class="category-pill" data-status="pending" role="tab" aria-selected="false">
+            Pending <span class="tab-count" id="count-pending"></span>
+          </button>
+          <button type="button" class="category-pill active" data-status="to-pickup" role="tab" aria-selected="true">
+            To pickup <span class="tab-count" id="count-to-pickup"></span>
+          </button>
+          <button type="button" class="category-pill" data-status="to-return" role="tab" aria-selected="false">
+            To return <span class="tab-count" id="count-to-return"></span>
+          </button>
+          <button type="button" class="category-pill" data-status="completed" role="tab" aria-selected="false">
+            Completed <span class="tab-count" id="count-completed"></span>
+          </button>
+          <button type="button" class="category-pill" data-status="cancelled" role="tab" aria-selected="false">
+            Cancelled <span class="tab-count" id="count-cancelled"></span>
+          </button>
+        </section>
+
+        <!-- Before Your Meetup Tips Banner (Above Bookings List) -->
+        <section class="meetup-tip-banner" id="meetupTipBanner" aria-label="Meetup reminder">
+          <div class="meetup-tip-content">
+            <h2 class="meetup-tip-title">Before your meetup</h2>
+            <p class="meetup-tip-desc">
+              Message your lender to confirm the exact spot inside campus. Check the item's condition together before leaving.
+            </p>
+          </div>
+        </section>
+
+        <!-- Bookings List -->
+        <section class="bookings-list-section">
+          <div id="bookingsList" class="bookings-list">
+            <!-- Rendered dynamically by bookings.js -->
+          </div>
+        </section>
+      </div>
+
+      <!-- =====================================
+           VIEW 2: Cancel This Booking State
+           ===================================== -->
+      <div id="cancelBookingView" class="booking-subview hidden">
+        <div class="subview-inner">
+          <div class="back-row">
+            <button type="button" id="backFromCancelBtn" class="btn btn-outline btn-back">Back to booking</button>
+          </div>
+
+          <div class="subview-card">
+            <h1 class="subview-title">Cancel this booking?</h1>
+            <p class="subview-subtitle" id="cancelSubtitleText">
+              You&rsquo;re about to cancel LOQ Charger 170W. Aleck will be notified and these dates will become available again.
+            </p>
+
+            <div class="subview-meta-rows">
+              <div class="subview-meta-row">
+                <span>Booking number</span>
+                <strong id="cancelRefNumber">RTU-PS-001</strong>
+              </div>
+              <div class="subview-meta-row">
+                <span>Dates</span>
+                <strong id="cancelDatesText">21&ndash;24 April 2026</strong>
+              </div>
+            </div>
+
+            <form id="cancelBookingForm" novalidate>
+              <div class="form-group">
+                <label for="cancelReasonSelect">Reason for cancellation</label>
+                <select id="cancelReasonSelect" name="cancelReason" required>
+                  <option value="Schedule conflict" selected>Schedule conflict</option>
+                  <option value="No longer needed for class">No longer needed for class</option>
+                  <option value="Found another item on campus">Found another item on campus</option>
+                  <option value="Change in meetup availability">Change in meetup availability</option>
+                  <option value="Other">Other reason</option>
+                </select>
+              </div>
+
+              <div class="form-group hidden" id="customCancelReasonGroup">
+                <label for="customCancelReason">Please specify</label>
+                <input
+                  type="text"
+                  id="customCancelReason"
+                  placeholder="Enter your reason for cancelling..."
+                />
+              </div>
+
+              <p class="subview-hint">No changes will be made until you confirm below.</p>
+
+              <div class="subview-btn-row">
+                <button type="button" id="keepBookingBtn" class="btn btn-outline btn-subview">Keep booking</button>
+                <button type="submit" id="confirmCancelSubmitBtn" class="btn btn-primary btn-subview">Yes, cancel booking</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================
+           VIEW 3: Completed Rental Review State
+           ===================================== -->
+      <div id="reviewBookingView" class="booking-subview hidden">
+        <div class="subview-inner">
+          <div class="back-row">
+            <button type="button" id="backFromReviewBtn" class="btn btn-outline btn-back">Back to completed bookings</button>
+          </div>
+
+          <div class="subview-card">
+            <h1 class="subview-title">How was your rental?</h1>
+            <p class="subview-item-lender" id="reviewItemLenderText">LOQ Charger 170W &middot; Lender: Aleck E.</p>
+
+            <form id="completedReviewForm" novalidate>
+              <div class="form-group">
+                <label>Your rating</label>
+                <div class="rating-boxes-row" id="ratingBoxesRow" role="radiogroup" aria-label="Rental rating">
+                  <button type="button" class="rating-box-btn" data-rating="1" aria-pressed="false">1</button>
+                  <button type="button" class="rating-box-btn" data-rating="2" aria-pressed="false">2</button>
+                  <button type="button" class="rating-box-btn" data-rating="3" aria-pressed="false">3</button>
+                  <button type="button" class="rating-box-btn" data-rating="4" aria-pressed="false">4</button>
+                  <button type="button" class="rating-box-btn active" data-rating="5" aria-pressed="true">5</button>
+                </div>
+                <p class="rating-caption" id="ratingCaptionText">5 out of 5 &middot; Excellent</p>
+              </div>
+
+              <div class="form-group">
+                <label for="rentalFeedbackInput">Your feedback</label>
+                <textarea
+                  id="rentalFeedbackInput"
+                  name="feedback"
+                  rows="4"
+                  placeholder="Great condition. Lender is not late in pick-up and very polite. I recommend this."
+                  required
+                ></textarea>
+                <span class="input-hint">Be specific about the item&rsquo;s condition and your campus meetup.</span>
+              </div>
+
+              <div class="subview-btn-row">
+                <button type="submit" id="submitRentalReviewBtn" class="btn btn-primary btn-subview">Submit review</button>
+                <button type="button" id="cancelReviewBtn" class="btn btn-outline btn-subview">Cancel review</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Booking Details Modal (Opens when clicking "View booking") -->
+  <div id="bookingModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalBookingTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-ref-id" id="modalRefId">Booking #RTU-PS-001</span>
+          <h2 class="modal-title" id="modalBookingTitle">LOQ Charger 170W</h2>
+        </div>
+        <button type="button" id="closeModalBtn" class="close-help-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-status-row">
+        <span id="modalStatusBadge" class="status-badge badge-confirmed">Confirmed &middot; Awaiting pickup</span>
+      </div>
+
+      <div class="confirm-details-box" id="modalDetailsBox">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="modal-actions" id="modalActions">
+        <!-- Action buttons populated dynamically based on booking status -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; RTU student community</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/peer-profile-modal.js"></script>
+  <script src="scripts/bookings.js"></script>
+  <script src="scripts/nav-drawer.js"></script>
+</body>
+</html>

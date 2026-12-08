@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>Edit Item | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar (Lender Workspace) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/lender-overview.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <nav class="app-nav-links" aria-label="Lender navigation">
+        <a href="pages/lender-overview.html" class="app-nav-item">Overview</a>
+        <a href="pages/lender-items.html" class="app-nav-item active">My items</a>
+        <a href="pages/lender-bookings.html" class="app-nav-item">Bookings</a>
+        <a href="pages/lender-messages.html" class="app-nav-item">Messages</a>
+      </nav>
+
+      <div class="app-nav-right">
+        <a href="pages/explore.html" class="btn btn-outline btn-role-switch">Borrower view</a>
+
+        <!-- Help Dropdown / Popover -->
+        <div class="help-menu-wrapper">
+          <button type="button" id="helpBtn" class="nav-help-btn" aria-expanded="false" aria-controls="helpPopover">
+            Help
+          </button>
+
+          <div id="helpPopover" class="help-popover hidden" role="dialog" aria-label="How lending works">
+            <div class="help-popover-header">
+              <h2 class="guide-title">How lending works</h2>
+              <button type="button" id="closeHelpBtn" class="close-help-btn" aria-label="Close help">&times;</button>
+            </div>
+
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h3>1. List your item</h3>
+                <p>Add clear photos, condition notes, and a fair daily rate.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>2. Approve booking requests</h3>
+                <p>Review the borrower's dates and confirm a campus spot.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>3. Hand over &amp; collect</h3>
+                <p>Inspect the item together on campus during pickup and return.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="pages/lender-notifications.html" class="nav-notif-link">Notifications</a>
+        <a href="pages/lender-profile.html" class="user-pill" id="navLenderBadge">Aleck E.</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="explore-main">
+    <div class="explore-container">
+
+      <!-- Back Button Row -->
+      <div class="back-row">
+        <a href="pages/lender-items.html" class="btn btn-outline btn-back">Back to my items</a>
+      </div>
+
+      <!-- Page Header -->
+      <section class="lender-form-header">
+        <h1 class="explore-title">Edit item</h1>
+        <p class="greeting-sub">Keep your item details accurate for other students.</p>
+      </section>
+
+      <!-- Feedback Alert Box -->
+      <div id="editItemAlert" class="alert-box hidden"></div>
+
+      <!-- Two-Column Edit Item Form Layout -->
+      <section class="lender-item-form-grid">
+
+        <!-- Left Card: Pre-filled Item Details Form -->
+        <div class="lender-form-card">
+          <form id="editItemForm" novalidate>
+            <div class="form-group">
+              <label for="editItemNameInput">Item name</label>
+              <input
+                type="text"
+                id="editItemNameInput"
+                name="title"
+                value="LOQ Charger 170W"
+                required
+              />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="editDailyPriceInput">Daily rental price (&#8369;)</label>
+                <input
+                  type="number"
+                  id="editDailyPriceInput"
+                  name="dailyPrice"
+                  value="50.00"
+                  min="1"
+                  step="0.01"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="editItemCategorySelect">Category</label>
+                <select id="editItemCategorySelect" name="category" required>
+                  <option value="IT & Tech" selected>IT &amp; Tech</option>
+                  <option value="Textbooks">Textbooks</option>
+                  <option value="Lab & Engineering">Lab &amp; Engineering</option>
+                  <option value="Calculators & Tools">Calculators &amp; Tools</option>
+                  <option value="PE & Events">PE &amp; Events</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="editItemDescriptionInput">Description</label>
+              <textarea
+                id="editItemDescriptionInput"
+                name="description"
+                rows="3"
+                required
+              >Perfect working condition. Comes with original cable.</textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="editItemCampusSelect">Campus</label>
+              <select id="editItemCampusSelect" name="campus" required>
+                <option value="Pasig Campus" selected>Pasig Campus</option>
+                <option value="Boni Campus">Boni Campus</option>
+              </select>
+            </div>
+
+            <div class="lender-form-actions">
+              <button type="submit" id="saveChangesBtn" class="btn btn-primary btn-form-action">
+                Save changes
+              </button>
+              <a href="pages/lender-items.html" class="btn btn-outline btn-form-action">
+                Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Card: Current Item Photo & Guidelines -->
+        <aside class="lender-photo-card">
+          <h2 class="lender-card-title">Item photo</h2>
+
+          <!-- Hidden File Input -->
+          <input
+            type="file"
+            id="editItemPhotoInput"
+            accept="image/jpeg,image/png"
+            class="hidden"
+          />
+
+          <div
+            id="editPhotoBox"
+            class="edit-photo-display"
+            role="button"
+            tabindex="0"
+            aria-label="Click to replace item photo"
+          >
+            <img
+              id="editItemPhotoImg"
+              src="assets/loq-charger.png"
+              alt="LOQ Charger 170W"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22160%22 viewBox=%220 0 220 160%22><rect width=%22220%22 height=%22160%22 fill=%22%23FFFFFF%22/><rect x=%2265%22 y=%2246%22 width=%2290%22 height=%2252%22 rx=%226%22 fill=%22%231E293B%22/><path d=%22M35 72 H65 M155 72 H185%22 stroke=%22%23334155%22 stroke-width=%226%22 stroke-linecap=%22round%22/></svg>';"
+            />
+          </div>
+
+          <div class="edit-photo-meta-row">
+            <p class="edit-photo-caption" id="editPhotoCaption">Use a clear photo of the actual item.</p>
+            <button type="button" id="replacePhotoBtn" class="btn btn-outline btn-photo-replace">
+              Change photo
+            </button>
+          </div>
+
+          <div class="publish-checklist">
+            <h3 class="publish-checklist-title">Before you publish</h3>
+            <p class="publish-checklist-desc">
+              Include an item name, daily price, description, and photo. Be honest about wear and missing parts.
+            </p>
+          </div>
+        </aside>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; Lender workspace</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/lender-edit-item.js"></script>
+  <script src="scripts/nav-drawer.js"></script>
+</body>
+</html>

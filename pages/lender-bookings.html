@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>Lending Bookings | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar (Lender Workspace) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/lender-overview.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <nav class="app-nav-links" aria-label="Lender navigation">
+        <a href="pages/lender-overview.html" class="app-nav-item">Overview</a>
+        <a href="pages/lender-items.html" class="app-nav-item">My items</a>
+        <a href="pages/lender-bookings.html" class="app-nav-item active">Bookings</a>
+        <a href="pages/lender-messages.html" class="app-nav-item">Messages</a>
+      </nav>
+
+      <div class="app-nav-right">
+        <a href="pages/explore.html" class="btn btn-outline btn-role-switch">Borrower view</a>
+
+        <!-- Help Dropdown / Popover -->
+        <div class="help-menu-wrapper">
+          <button type="button" id="helpBtn" class="nav-help-btn" aria-expanded="false" aria-controls="helpPopover">
+            Help
+          </button>
+
+          <div id="helpPopover" class="help-popover hidden" role="dialog" aria-label="How lending works">
+            <div class="help-popover-header">
+              <h2 class="guide-title">How lending works</h2>
+              <button type="button" id="closeHelpBtn" class="close-help-btn" aria-label="Close help">&times;</button>
+            </div>
+
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h3>1. List your item</h3>
+                <p>Add clear photos, condition notes, and a fair daily rate.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>2. Approve booking requests</h3>
+                <p>Review the borrower's dates and confirm a campus spot.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>3. Hand over &amp; collect</h3>
+                <p>Inspect the item together on campus during pickup and return.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="pages/lender-notifications.html" class="nav-notif-link">Notifications</a>
+        <a href="pages/lender-profile.html" class="user-pill" id="navLenderBadge">Aleck E.</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="explore-main">
+    <div class="explore-container">
+
+      <!-- Global Feedback Alert Box -->
+      <div id="lenderBookingsAlert" class="alert-box hidden"></div>
+
+      <!-- =====================================
+           VIEW 1: Lending Bookings Tabs & List
+           ===================================== -->
+      <div id="lendingMainView">
+        <section class="bookings-page-header">
+          <h1 class="explore-title">Lending bookings</h1>
+          <p class="greeting-sub" id="lendingTabSubtitle">
+            Review the borrower, dates, and meetup before approving.
+          </p>
+        </section>
+
+        <!-- Status Filter Tabs -->
+        <section class="bookings-tabs-row" id="lendingBookingTabs" role="tablist" aria-label="Lending booking status filter">
+          <button type="button" class="category-pill active" data-tab="requests" role="tab" aria-selected="true">
+            Requests <span class="tab-count" id="lender-count-requests"></span>
+          </button>
+          <button type="button" class="category-pill" data-tab="ready-for-pickup" role="tab" aria-selected="false">
+            Ready for pickup <span class="tab-count" id="lender-count-ready-for-pickup"></span>
+          </button>
+          <button type="button" class="category-pill" data-tab="on-loan" role="tab" aria-selected="false">
+            On loan <span class="tab-count" id="lender-count-on-loan"></span>
+          </button>
+          <button type="button" class="category-pill" data-tab="completed" role="tab" aria-selected="false">
+            Completed <span class="tab-count" id="lender-count-completed"></span>
+          </button>
+          <button type="button" class="category-pill" data-tab="closed" role="tab" aria-selected="false">
+            Closed <span class="tab-count" id="lender-count-closed"></span>
+          </button>
+        </section>
+
+        <!-- Lending Bookings List -->
+        <section class="bookings-list-section">
+          <div id="lenderBookingsList" class="bookings-list">
+            <!-- Rendered dynamically by lender-bookings.js -->
+          </div>
+        </section>
+
+        <!-- Contextual Bottom Guideline Card -->
+        <section class="lender-guideline-card lending-context-card" id="lendingContextCard">
+          <h2 class="lender-guideline-title" id="lendingContextTitle">Before you approve</h2>
+          <p class="lender-guideline-desc" id="lendingContextDesc">
+            Gabriel D. is a verified RTU student. Confirm that the charger is available for all three days. The borrower can collect it only after your approval.
+          </p>
+        </section>
+      </div>
+
+      <!-- =====================================
+           VIEW 2: Check The Returned Item State
+           ===================================== -->
+      <div id="returnCheckView" class="booking-subview hidden">
+        <div class="subview-inner">
+          <section class="subview-header-block">
+            <h1 class="explore-title">Check the returned item</h1>
+            <p class="greeting-sub" id="returnCheckMeta">
+              Booking #RTU-PS-001 &middot; Gabriel D. &middot; 24 April 2026
+            </p>
+          </section>
+
+          <div class="subview-card">
+            <h2 class="return-item-heading" id="returnCheckItemTitle">LOQ Charger 170W</h2>
+
+            <div class="return-checklist-block">
+              <h3 class="return-checklist-label">Check these together with the borrower</h3>
+              <ul class="return-checklist" id="returnChecklistItems">
+                <li>Charger powers on and charges normally</li>
+                <li>Cable and connector are intact</li>
+                <li>Original cable is included</li>
+                <li>No new damage or missing parts</li>
+              </ul>
+            </div>
+
+            <p class="subview-hint">
+              Only complete the rental after you have received and inspected the item.
+            </p>
+
+            <div class="return-primary-actions">
+              <button type="button" id="confirmGoodConditionBtn" class="btn btn-primary btn-subview">
+                Returned in good condition
+              </button>
+              <button type="button" id="openReportIssueBtn" class="btn btn-outline btn-subview">
+                Report a return issue
+              </button>
+            </div>
+
+            <div class="return-back-row">
+              <button type="button" id="backToOnLoanBtn" class="btn btn-outline btn-back">
+                Back to on-loan items
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================
+           VIEW 3: Report A Return Issue State
+           ===================================== -->
+      <div id="reportIssueView" class="booking-subview hidden">
+        <div class="subview-inner">
+          <section class="subview-header-block">
+            <h1 class="explore-title">Report a return issue</h1>
+            <p class="greeting-sub">Record a problem before closing the rental.</p>
+          </section>
+
+          <div class="subview-card">
+            <p class="subview-item-lender" id="reportIssueItemBorrower">
+              LOQ Charger 170W &middot; Borrower: Gabriel D.
+            </p>
+
+            <form id="reportReturnIssueForm" novalidate>
+              <div class="form-group">
+                <label for="issueTypeSelect">Issue type</label>
+                <select id="issueTypeSelect" name="issueType" required>
+                  <option value="Damaged item" selected>Damaged item</option>
+                  <option value="Missing parts or accessories">Missing parts or accessories</option>
+                  <option value="Item not working properly">Item not working properly</option>
+                  <option value="Late return">Late return</option>
+                  <option value="Other condition issue">Other condition issue</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="issueDetailsInput">What changed?</label>
+                <textarea
+                  id="issueDetailsInput"
+                  name="issueDetails"
+                  rows="4"
+                  placeholder="The cable connector is loose compared with the handover condition. We checked it together at the return meetup."
+                  required
+                ></textarea>
+              </div>
+
+              <p class="subview-hint">
+                Contact the borrower to agree on a resolution before closing this report.
+              </p>
+
+              <div class="subview-btn-row">
+                <button type="submit" id="recordIssueSubmitBtn" class="btn btn-primary btn-subview">
+                  Record issue
+                </button>
+                <button type="button" id="backToReturnCheckBtn" class="btn btn-outline btn-subview">
+                  Back to return check
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Lender Booking Details & Actions Pop-Up Modal -->
+  <div id="lenderBookingModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lenderModalBookingTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="booking-ref" id="lenderModalRefId">Booking #RTU-PS-001</span>
+          <h2 class="modal-title" id="lenderModalBookingTitle">LOQ Charger 170W</h2>
+        </div>
+        <button type="button" id="closeLenderModalBtn" class="close-help-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-status-row">
+        <span class="status-badge badge-pending" id="lenderModalStatusBadge">Pending &middot; Awaiting your reply</span>
+      </div>
+
+      <div class="confirm-summary-box" id="lenderModalDetailsBox">
+        <!-- Populated dynamically by lender-bookings.js -->
+      </div>
+
+      <div class="modal-actions modal-actions-stack" id="lenderModalActions">
+        <!-- Populated dynamically by lender-bookings.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; Lender workspace</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/peer-profile-modal.js"></script>
+  <script src="scripts/lender-bookings.js"></script>
+  <script src="scripts/nav-drawer.js"></script>
+</body>
+</html>

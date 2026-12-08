@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>My Profile | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar (Borrower Workspace) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/index.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <nav class="app-nav-links" aria-label="Main navigation">
+        <a href="pages/explore.html" class="app-nav-item">Browse</a>
+        <a href="pages/bookings.html" class="app-nav-item">My bookings</a>
+        <a href="pages/messages.html" class="app-nav-item">Messages</a>
+        <a href="pages/lender-items.html" class="app-nav-item">My listings</a>
+      </nav>
+
+      <div class="app-nav-right">
+        <!-- Help Dropdown / Popover -->
+        <div class="help-menu-wrapper">
+          <button type="button" id="helpBtn" class="nav-help-btn" aria-expanded="false" aria-controls="helpPopover">
+            Help
+          </button>
+
+          <div id="helpPopover" class="help-popover hidden" role="dialog" aria-label="How borrowing works">
+            <div class="help-popover-header">
+              <h2 class="guide-title">How borrowing works</h2>
+              <button type="button" id="closeHelpBtn" class="close-help-btn" aria-label="Close help">&times;</button>
+            </div>
+
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h3>1. Choose an item</h3>
+                <p>Check the description and lender reviews.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>2. Book your dates</h3>
+                <p>See the total before you confirm.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>3. Meet and return</h3>
+                <p>Keep the exchange on campus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="pages/notifications.html" class="nav-notif-link">Notifications</a>
+        <a href="pages/profile.html" class="user-pill active" id="navUserBadge">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="explore-main">
+    <div class="explore-container">
+
+      <!-- Page Header -->
+      <section class="profile-page-header">
+        <h1 class="explore-title">My profile</h1>
+        <p class="greeting-sub">Your student details and verification, in one place.</p>
+      </section>
+
+      <!-- Feedback Alert Box -->
+      <div id="profileAlert" class="alert-box hidden"></div>
+
+      <!-- Two-Column Profile Layout -->
+      <section class="profile-grid">
+
+        <!-- Left Column: Student Summary Card -->
+        <aside class="profile-summary-card">
+          <div class="profile-identity">
+            <div class="profile-name-row">
+              <h2 class="profile-display-name" id="profileFullName">&mdash;</h2>
+              <span class="status-badge badge-pending" id="profileAccountVerifyCue">Unverified</span>
+            </div>
+            <p class="profile-course" id="profileDepartment">&mdash;</p>
+            <p class="profile-course" id="profileCourse">&mdash;</p>
+            <p class="profile-campus" id="profileCampus">&mdash;</p>
+            <p class="profile-email" id="profileEmail">&mdash;</p>
+            <div class="profile-email-cue-row">
+              <span class="status-badge badge-pending" id="profileEmailVerifyBadge">Email unverified</span>
+              <a href="pages/welcome.html" id="profileVerifyEmailLink" class="btn-link-inline hidden">Verify email</a>
+            </div>
+          </div>
+
+          <div class="profile-stats-list">
+            <div class="profile-stat-row">
+              <span>Trust score</span>
+              <strong id="profileTrustScore">0.0 / 5</strong>
+            </div>
+
+            <div class="profile-stat-row">
+              <span>Rentals completed</span>
+              <strong id="profileRentalsCount">0</strong>
+            </div>
+          </div>
+
+          <p class="profile-community-note">
+            Keep your details up to date to maintain a trusted campus community.
+          </p>
+
+          <div class="profile-summary-actions">
+            <button type="button" id="editProfileBtn" class="btn btn-primary btn-logout">
+              Edit profile
+            </button>
+            <button type="button" id="logoutBtn" class="btn btn-outline btn-logout">
+              Log out
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Column: Trust & Safety + Lending Entry Point -->
+        <div class="profile-details-card">
+          <h2 class="profile-section-title">Trust &amp; safety</h2>
+
+          <!-- Verification Item 0: RTU Email -->
+          <div class="verification-box" id="emailVerifyRow">
+            <div class="verification-box-header">
+              <div>
+                <h3 class="verification-item-title">RTU Email</h3>
+                <p class="verification-alert-text" id="emailVerifySubText">Pending 6-digit email confirmation</p>
+              </div>
+              <span class="status-badge badge-pending" id="emailVerifyBadge">Unverified</span>
+            </div>
+
+            <div class="verification-actions" id="emailVerifyActions">
+              <button type="button" id="toggleVerifyEmailBtn" class="btn btn-outline btn-profile-action">
+                Verify RTU email
+              </button>
+            </div>
+
+            <!-- Inline Email Verification Form -->
+            <form id="profileEmailVerifyForm" class="reg-upload-form hidden" novalidate>
+              <div class="form-group">
+                <label for="profileEmailCodeInput">6-digit verification code</label>
+                <input
+                  type="text"
+                  id="profileEmailCodeInput"
+                  maxlength="6"
+                  inputmode="numeric"
+                  placeholder="e.g. 123456"
+                  required
+                />
+                <span class="input-hint" id="profileEmailCodeHint">Click &ldquo;Send code&rdquo; to receive a 6-digit code at your RTU email.</span>
+              </div>
+
+              <div class="upload-btn-row">
+                <button type="submit" id="submitProfileEmailBtn" class="btn btn-primary btn-profile-action">
+                  Confirm code
+                </button>
+                <button type="button" id="profileSendEmailCodeBtn" class="btn btn-outline btn-profile-action">
+                  Send code
+                </button>
+                <button type="button" id="cancelEmailVerifyBtn" class="btn btn-outline btn-profile-action">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Verification Item 1: RTU School ID -->
+          <div class="verification-box" id="schoolIdBox">
+            <div class="verification-box-header">
+              <div>
+                <h3 class="verification-item-title">RTU School ID</h3>
+                <p class="verification-alert-text" id="schoolIdStatusText">
+                  No school ID submission is on record.
+                </p>
+              </div>
+              <span class="status-badge badge-pending" id="schoolIdBadge">Not submitted</span>
+            </div>
+
+            <p class="verification-box-desc" id="schoolIdDesc">
+              Upload a clear photo or scan of your official RTU School ID.
+            </p>
+
+            <div class="verification-actions">
+              <button type="button" id="toggleUploadIdBtn" class="btn btn-outline btn-profile-action">
+                Upload RTU School ID
+              </button>
+            </div>
+
+            <!-- Inline School ID Upload Form -->
+            <form id="schoolIdUploadForm" class="reg-upload-form hidden" novalidate>
+              <div class="form-group">
+                <label for="schoolIdFileInput">Select RTU School ID (PDF, JPG, or PNG)</label>
+                <input
+                  type="file"
+                  id="schoolIdFileInput"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                  required
+                />
+                <span class="input-hint">Make sure your photo, name, and student number are clearly readable.</span>
+              </div>
+
+              <div class="upload-btn-row">
+                <button type="submit" id="submitIdBtn" class="btn btn-primary btn-profile-action">
+                  Submit ID
+                </button>
+                <button type="button" id="cancelIdUploadBtn" class="btn btn-outline btn-profile-action">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Verification Item 2: Registration Form -->
+          <div class="verification-box" id="regFormBox">
+            <div class="verification-box-header">
+              <div>
+                <h3 class="verification-item-title">Registration form</h3>
+                <p class="verification-alert-text" id="regFormStatusText">
+                  Not submitted
+                </p>
+              </div>
+              <span class="status-badge badge-pending" id="regFormBadge">Not submitted</span>
+            </div>
+
+            <p class="verification-box-desc" id="regFormDesc">
+              Upload your current registration form to keep your student details current.
+            </p>
+
+            <div class="verification-actions">
+              <button type="button" id="toggleUploadRegBtn" class="btn btn-outline btn-profile-action">
+                Upload registration form
+              </button>
+            </div>
+
+            <!-- Inline Upload Form -->
+            <form id="regUploadForm" class="reg-upload-form hidden" novalidate>
+              <div class="form-group">
+                <label for="regFileInput">Select RTU Registration Form (PDF, JPG, or PNG)</label>
+                <input
+                  type="file"
+                  id="regFileInput"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                  required
+                />
+                <span class="input-hint">Make sure your name, student number, and current semester are clearly visible.</span>
+              </div>
+
+              <div class="upload-btn-row">
+                <button type="submit" id="submitRegBtn" class="btn btn-primary btn-profile-action">
+                  Submit document
+                </button>
+                <button type="button" id="cancelUploadBtn" class="btn btn-outline btn-profile-action">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="profile-divider"></div>
+
+          <!-- Shared Verification Lending Section -->
+          <div class="profile-lend-section">
+            <div class="profile-lend-header">
+              <h3 class="profile-lend-title">Want to lend your own items?</h3>
+              <span class="status-badge badge-pending hidden" id="lenderStatusBadge">Locked</span>
+            </div>
+            <p class="profile-lend-desc" id="lenderSectionDesc">
+              Activate lender access with a quick RTU email code. Your borrower details and student verification will be carried over automatically.
+            </p>
+            <a href="pages/lender-overview.html" id="startLendingBtn" class="btn btn-primary btn-start-lending">Activate lender account</a>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModalBackdrop" class="peer-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editProfileModalTitle">
+    <div class="peer-modal-card lender-gate-card">
+      <div class="peer-modal-header">
+        <div>
+          <span class="verify-eyebrow">STUDENT PROFILE</span>
+          <h2 class="peer-modal-title" id="editProfileModalTitle">Edit profile details</h2>
+        </div>
+        <button type="button" id="closeEditProfileBtn" class="close-help-btn" aria-label="Close edit profile">&times;</button>
+      </div>
+
+      <form id="editProfileForm" class="peer-modal-body" novalidate>
+        <div id="editProfileAlert" class="alert-box hidden"></div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="editFirstName">First name</label>
+            <input type="text" id="editFirstName" required />
+          </div>
+          <div class="form-group">
+            <label for="editMiddleName">Middle name <span class="optional-tag">(optional)</span></label>
+            <input type="text" id="editMiddleName" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="editLastName">Last name</label>
+            <input type="text" id="editLastName" required />
+          </div>
+          <div class="form-group">
+            <label for="editCampus">RTU campus</label>
+            <select id="editCampus" required>
+              <option value="Pasig Campus">Pasig Campus</option>
+              <option value="Boni Campus">Boni Campus</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editDepartment">Department / College</label>
+          <select id="editDepartment" required>
+            <option value="" disabled selected>Select department / college</option>
+            <option value="College of Engineering and Architecture (CEA)">College of Engineering and Architecture (CEA)</option>
+            <option value="Institute of Computer Studies (ICS)">Institute of Computer Studies (ICS)</option>
+            <option value="College of Business, Entrepreneurship and Accountancy (CBEA)">College of Business, Entrepreneurship and Accountancy (CBEA)</option>
+            <option value="College of Education (CED)">College of Education (CED)</option>
+            <option value="College of Arts and Sciences (CAS)">College of Arts and Sciences (CAS)</option>
+            <option value="Institute of Human Kinetics (IHK)">Institute of Human Kinetics (IHK)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="editCourse">Course / Program</label>
+          <select id="editCourse" required disabled>
+            <option value="" disabled selected>Select department first</option>
+          </select>
+        </div>
+
+        <div class="peer-modal-footer">
+          <button type="submit" id="saveProfileBtn" class="btn btn-primary btn-peer-modal">
+            Save changes
+          </button>
+          <button type="button" id="cancelEditProfileBtn" class="btn btn-outline btn-peer-modal">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; RTU student community</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/profile.js"></script>
+  <script src="scripts/nav-drawer.js"></script>
+</body>
+</html>

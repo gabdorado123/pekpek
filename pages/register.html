@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>Create Account | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/index.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <span class="nav-tagline">Exclusive RTU peer marketplace</span>
+
+      <a href="pages/explore.html" class="nav-link">Explore items</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="auth-main auth-bg">
+    <div class="auth-card-container">
+      <section class="form-section">
+        <h2 class="form-title">Create your account</h2>
+        <p class="form-subtitle">Use your school details to join the community.</p>
+
+        <!-- Error / Status Alert Box -->
+        <div id="alertBox" class="alert-box hidden"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="firstName">First name</label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="FirstName"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="middleName">Middle name <span class="optional-tag">(optional)</span></label>
+              <input
+                type="text"
+                id="middleName"
+                name="middleName"
+                placeholder="MiddleName"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last name</label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              placeholder="LastName"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">RTU student email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="2027-2090@rtu.edu.ph"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Create password</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="..........."
+                minlength="8"
+                required
+              />
+              <button type="button" id="togglePassword" class="toggle-pw-btn" aria-label="Show password">
+                Show
+              </button>
+            </div>
+            <span class="input-hint">Use at least 8 characters.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="campus">RTU campus</label>
+            <select id="campus" name="campus" required>
+              <option value="Pasig Campus" selected>Pasig Campus</option>
+              <option value="Boni Campus">Boni Campus</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="department">Department / College</label>
+              <select id="department" name="department" required>
+                <option value="" selected disabled>Select department / college</option>
+                <option value="College of Engineering and Architecture (CEA)">College of Engineering and Architecture (CEA)</option>
+                <option value="Institute of Computer Studies (ICS)">Institute of Computer Studies (ICS)</option>
+                <option value="College of Business, Entrepreneurship and Accountancy (CBEA)">College of Business, Entrepreneurship and Accountancy (CBEA)</option>
+                <option value="College of Education (CED)">College of Education (CED)</option>
+                <option value="College of Arts and Sciences (CAS)">College of Arts and Sciences (CAS)</option>
+                <option value="Institute of Human Kinetics (IHK)">Institute of Human Kinetics (IHK)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="course">Course / Program</label>
+              <select id="course" name="course" required disabled>
+                <option value="" selected disabled>Select department first</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-stack">
+            <button type="submit" id="createAccountBtn" class="btn btn-primary">Create account</button>
+            <a href="pages/login.html" class="btn btn-outline">Back to sign in</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; RTU student community</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/register.js"></script>
+</body>
+</html>

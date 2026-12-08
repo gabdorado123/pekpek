@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>Verify RTU Account | CampusHiram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/index.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Verification Card -->
+  <main class="auth-main">
+    <div class="auth-card verify-card">
+      <span class="verify-eyebrow">RTU STUDENT VERIFICATION</span>
+      <h1 class="auth-title">Verify your RTU email</h1>
+      <p class="auth-subtitle" id="verifyEmailSubtitle">
+        We sent a 6-digit verification code to your RTU email address. Enter it below to confirm your university affiliation.
+      </p>
+
+      <div id="verifyAlert" class="alert-box hidden"></div>
+
+      <!-- Step 1: 6-Digit RTU Email Code -->
+      <form id="emailCodeForm" novalidate>
+        <div class="form-group">
+          <label for="rtuCodeInput">6-digit verification code</label>
+          <input
+            type="text"
+            id="rtuCodeInput"
+            maxlength="6"
+            inputmode="numeric"
+            placeholder="e.g. 123456"
+            required
+          />
+          <span class="input-hint" id="verificationCodeHint">Enter the 6-digit code sent to your RTU email.</span>
+        </div>
+
+        <button type="submit" id="verifyCodeBtn" class="btn btn-primary">
+          Verify RTU email
+        </button>
+
+        <button type="button" id="resendCodeBtn" class="btn-link-inline">
+          Resend 6-digit verification code
+        </button>
+      </form>
+
+      <div class="verify-divider"></div>
+
+      <!-- Step 2: Registration Form Upload -->
+      <div class="verify-docs-box">
+        <h2 class="verify-docs-title">Registration Form</h2>
+        <p class="verify-docs-desc">
+          To borrow or post items on CampusHiram, submit your current Registration Form in <strong>My profile</strong>.
+        </p>
+
+        <div id="quickDocsStatus" class="quick-docs-status">
+          Status: <strong>Not yet uploaded</strong>
+        </div>
+
+        <div class="verify-btn-stack">
+          <a href="pages/profile.html" class="btn btn-outline">Submit registration form</a>
+          <a href="pages/explore.html" id="continueBrowseBtn" class="btn btn-primary hidden">Continue to Browse</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; RTU student community</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/welcome.js"></script>
+</body>
+</html>
