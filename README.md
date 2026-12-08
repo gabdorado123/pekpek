@@ -1,7 +1,10 @@
 # CampusHiram
 
-CampusHiram is a static HTML/CSS/JavaScript client served by an Express API with
-MariaDB persistence.
+CampusHiram is a web-based rental platform exclusively designed for Rizal Technological
+University (RTU) students. It provides a convenient way to borrow and lend items within the
+campus instead of purchasing things they may only need temporarily. Through the website,
+students can browse item categories, search for available items, view rental prices, and book
+items for their preferred rental period.
 
 ## Requirements
 
