@@ -43,19 +43,32 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("pendingRequestDesc").textContent = count
         ? "Review your lending requests to confirm or decline them."
         : "New requests will appear here.";
+      const reviewBtn = document.getElementById("reviewRequestBtn");
+      if (reviewBtn) reviewBtn.classList.toggle("hidden", count === 0);
 
       const next = data.next_meetup;
       document.getElementById("meetupItemBorrower").textContent = next
         ? `${next.item_title} · ${next.borrower_name}`
         : "No upcoming meetups";
+      document.getElementById("meetupSchedule").textContent = next
+        ? `${next.pickup_date} · ${next.pickup_time}`
+        : "";
       document.getElementById("meetupVenue").textContent = next
         ? next.meetup_location
         : "Confirmed pickups and returns will appear here.";
+      document.getElementById("meetupNote").textContent = next
+        ? "Coordinate exact campus meetup details in Messages."
+        : "";
       const messageButton = document.getElementById("messageBorrowerBtn");
-      if (messageButton && next) {
-        messageButton.textContent = `Message ${next.borrower_name.split(" ")[0]}`;
-        messageButton.href =
-          `pages/lender-messages.html?to=${encodeURIComponent(next.borrower_name)}&item=${next.item_id}`;
+      if (messageButton) {
+        if (next) {
+          messageButton.classList.remove("hidden");
+          messageButton.textContent = `Message ${next.borrower_name.split(" ")[0]}`;
+          messageButton.href =
+            `pages/lender-messages.html?to=${encodeURIComponent(next.borrower_name)}&item=${next.item_id}`;
+        } else {
+          messageButton.classList.add("hidden");
+        }
       }
 
       const firstItem = data.first_item;

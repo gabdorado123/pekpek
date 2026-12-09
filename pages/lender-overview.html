@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <base href="../" />
@@ -92,13 +92,13 @@
       <section class="lender-request-banner" id="pendingRequestBanner">
         <div class="lender-request-text">
           <span class="lender-banner-eyebrow">PENDING APPROVAL</span>
-          <h2 id="pendingRequestTitle">1 request needs your reply</h2>
+          <h2 id="pendingRequestTitle">Loading requests...</h2>
           <p id="pendingRequestDesc">
-            Gabriel D. would like to borrow your LOQ Charger 170W for 21&ndash;24 April.
+            Checking your lending requests.
           </p>
         </div>
 
-        <a href="pages/lender-bookings.html?tab=pending" id="reviewRequestBtn" class="btn btn-gold-cta">
+        <a href="pages/lender-bookings.html?tab=pending" id="reviewRequestBtn" class="btn btn-gold-cta hidden">
           Review request
         </a>
       </section>
@@ -111,18 +111,16 @@
           <h2 class="lender-card-title">Next campus meetup</h2>
 
           <div class="meetup-details-list" id="nextMeetupDetails">
-            <p class="meetup-primary-line" id="meetupItemBorrower">LOQ Charger 170W &middot; Gabriel D.</p>
-            <p class="meetup-secondary-line" id="meetupSchedule">21 April 2026 &middot; 4:00 PM</p>
-            <p class="meetup-secondary-line" id="meetupVenue">Javier Building &middot; Pasig Campus</p>
-            <p class="meetup-helper-line" id="meetupNote">
-              Approve the request first, then agree on the exact spot in Messages.
-            </p>
+            <p class="meetup-primary-line" id="meetupItemBorrower">&mdash;</p>
+            <p class="meetup-secondary-line" id="meetupSchedule"></p>
+            <p class="meetup-secondary-line" id="meetupVenue"></p>
+            <p class="meetup-helper-line" id="meetupNote"></p>
           </div>
 
           <div class="lender-card-actions">
             <a href="pages/lender-bookings.html" class="btn btn-primary btn-lender-card">View bookings</a>
-            <a href="pages/lender-messages.html?to=Gabriel%20D.&item=1" id="messageBorrowerBtn" class="btn btn-outline btn-lender-card">
-              Message Gabriel
+            <a href="pages/lender-messages.html" id="messageBorrowerBtn" class="btn btn-outline btn-lender-card hidden">
+              Message borrower
             </a>
           </div>
         </div>
@@ -132,8 +130,8 @@
           <h2 class="lender-card-title">Your items</h2>
 
           <div class="meetup-details-list">
-            <p class="meetup-primary-line" id="yourItemsHeadline">1 published item &middot; LOQ Charger 170W</p>
-            <p class="meetup-secondary-line" id="yourItemsMeta">&#8369;50 per day &middot; IT &amp; Tech</p>
+            <p class="meetup-primary-line" id="yourItemsHeadline">&mdash;</p>
+            <p class="meetup-secondary-line" id="yourItemsMeta"></p>
             <p class="meetup-helper-line">
               Keep the photo, condition, and availability up to date.
             </p>
