@@ -9,6 +9,15 @@ uploading item details and setting their preferred prices. The system also inclu
 and messaging features to provide booking updates and help students arrange meetups inside
 the campus.
 
+## Tech Stack
+
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+), Open Sans font via jsDelivr CDN (`@fontsource/open-sans`), Fetch API
+- **Backend:** Node.js (`>=20`), Express (`^5.1.0`), `dotenv`, `cors`, `helmet`, `express-rate-limit`
+- **Database:** MariaDB (`>=10.5`) with the official `mariadb` (`^3.4.2`) Node.js driver
+- **Authentication & Security:** JWT (`jsonwebtoken`), password hashing (`bcryptjs`), HMAC-SHA256 email verification codes (`node:crypto`)
+- **File Uploads & Email:** `multer` (`^2.0.2`) with file-signature validation, `nodemailer` (`^10.6.4`) for SMTP email verification
+- **Testing:** Node.js built-in test runner (`node --test`)
+
 ## Requirements
 
 - Node.js 20 or newer
@@ -61,21 +70,26 @@ Route integration tests require a running MariaDB database initialized with
 - `GET /api/items`, `GET /api/items/:id`, `POST /api/items/:id/reviews`
 - `GET|POST /api/bookings`, `GET /api/bookings/my`,
   `PATCH /api/bookings/:reference/cancel`
-- `GET|POST|PUT|PATCH|DELETE /api/lender/items`
+- `GET|POST|PUT|PATCH|DELETE /api/lender/items`,
+  `PATCH /api/lender/items/:id/publish`
 - `GET /api/lender/bookings`, `PATCH /api/lender/bookings/:reference/status`,
   `POST /api/lender/bookings/:reference/issue`
-- `POST /api/users/verification/registration-form`,
+- `PATCH /api/users/profile`,
+  `POST /api/users/verification/school-id`,
+  `POST /api/users/verification/registration-form`,
+  `GET /api/notifications`, `PATCH /api/notifications/:id/read`,
+  `PATCH /api/notifications/read-all`,
   `GET /api/lender/profile`, `GET /api/lender/overview`,
   `GET /api/lender/notifications`,
-`PATCH /api/lender/notifications/:id/read`,
+  `PATCH /api/lender/notifications/:id/read`,
   `PATCH /api/lender/notifications/read-all`
 - `GET /api/messages`, `POST /api/messages/:id`,
   `GET /api/lender/conversations`,
   `POST /api/lender/conversations/:id/messages`
 
 Protected API routes require a bearer access token. Booking, listing, and
-review actions also require a verified RTU email and a submitted registration
-form. Messaging requires a verified RTU email.
+review actions also require a verified RTU email, submitted RTU School ID, and
+a submitted registration form. Messaging requires a verified RTU email.
 
 ## Uploaded files
 
