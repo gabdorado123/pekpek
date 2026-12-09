@@ -35,17 +35,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 2. Sync Lender Identity & Shared Verification Status from localStorage
   try {
+    const cachedUser = JSON.parse(localStorage.getItem("campushiram_new_user") || "null");
     const lenderProfile = JSON.parse(
       localStorage.getItem("campushiram_lender_profile") || "null"
     );
-    if (lenderProfile && lenderProfile.fullName) {
+    const activeProfile = cachedUser || lenderProfile;
+    const fullName = activeProfile?.full_name || activeProfile?.fullName;
+    if (fullName) {
       const nameEl = document.getElementById("lenderFullName");
       const campusEl = document.getElementById("lenderCampus");
+      const roleLabelEl = document.getElementById("lenderRoleLabel");
       const navBadgeEl = document.getElementById("navLenderBadge");
-      if (nameEl) nameEl.textContent = lenderProfile.fullName;
-      if (campusEl && lenderProfile.campus) campusEl.textContent = lenderProfile.campus;
+      if (nameEl) nameEl.textContent = fullName;
+      if (campusEl && activeProfile.campus) campusEl.textContent = activeProfile.campus;
+      if (roleLabelEl) {
+        const academic = [activeProfile.course, activeProfile.department].filter(Boolean).join(" · ");
+        if (academic) roleLabelEl.textContent = academic;
+      }
       if (navBadgeEl) {
-        const parts = lenderProfile.fullName.trim().split(" ");
+        const parts = fullName.trim().split(/\s+/);
         const first = parts[0];
         const lastInit = parts.length > 1 ? ` ${parts[parts.length - 1][0]}.` : "";
         navBadgeEl.textContent = `${first}${lastInit}`;
@@ -139,6 +147,22 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("lenderRegDesc").textContent = registrationSubmitted
         ? "Your registration form has been received; it has not been manually reviewed."
         : "No registration form submission is on record.";
+
+      const schoolIdSubmitted = Boolean(data.school_id_submitted);
+      const schoolIdStatus = schoolIdSubmitted ? "Submitted" : "Not submitted";
+      const schoolIdSub = document.getElementById("lenderSchoolIdSub");
+      const schoolIdBadge = document.getElementById("lenderSchoolIdBadge");
+      if (schoolIdSub) {
+        schoolIdSub.textContent = schoolIdSubmitted
+          ? "Your RTU School ID has been received; it has not been manually reviewed."
+          : "No school ID submission is on record.";
+      }
+      if (schoolIdBadge) {
+        schoolIdBadge.textContent = schoolIdStatus;
+        schoolIdBadge.className = schoolIdSubmitted
+          ? "status-badge badge-confirmed"
+          : "status-badge badge-pending";
+      }
       receivedReviews = data.reviews || [];
       const navBadgeEl = document.getElementById("navLenderBadge");
       if (navBadgeEl && data.full_name) {

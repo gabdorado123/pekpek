@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const navUserBadge = document.getElementById("navUserBadge");
-  let currentUserDisplay = "Gabriel D.";
+  let currentUserDisplay = "Account";
 
   // 1. Load signed-in user badge if saved in localStorage
   const savedNewUser = localStorage.getItem("campushiram_new_user");

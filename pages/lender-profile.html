@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <base href="../" />
@@ -69,7 +69,7 @@
         </div>
 
         <a href="pages/lender-notifications.html" class="nav-notif-link">Notifications</a>
-        <a href="pages/lender-profile.html" class="user-pill active" id="navLenderBadge">Aleck E.</a>
+        <a href="pages/lender-profile.html" class="user-pill active" id="navLenderBadge">Account</a>
       </div>
     </div>
   </header>
@@ -93,20 +93,20 @@
         <!-- Left Column: Lender Summary Card -->
         <aside class="profile-summary-card">
           <div class="profile-identity">
-            <h2 class="profile-display-name" id="lenderFullName">Aleck E.</h2>
+            <h2 class="profile-display-name" id="lenderFullName">&mdash;</h2>
             <p class="profile-course" id="lenderRoleLabel">RTU student</p>
-            <p class="profile-campus" id="lenderCampus">Pasig Campus</p>
+            <p class="profile-campus" id="lenderCampus">&mdash;</p>
           </div>
 
           <div class="profile-stats-list">
             <div class="profile-stat-row">
               <span>Trust score</span>
-              <strong id="lenderTrustScore">4.9 / 5</strong>
+              <strong id="lenderTrustScore">0.0 / 5</strong>
             </div>
 
             <div class="profile-stat-row">
               <span>Rentals completed</span>
-              <strong id="lenderRentalsCount">12</strong>
+              <strong id="lenderRentalsCount">0</strong>
             </div>
           </div>
 
@@ -127,9 +127,9 @@
           <div class="verification-row">
             <div class="verification-info">
               <h3 class="verification-item-title">RTU School ID</h3>
-              <p class="verification-item-sub">No school ID submission is on record.</p>
+              <p class="verification-item-sub" id="lenderSchoolIdSub">No school ID submission is on record.</p>
             </div>
-            <span class="status-badge badge-pending">Not submitted</span>
+            <span class="status-badge badge-pending" id="lenderSchoolIdBadge">Not submitted</span>
           </div>
 
           <!-- Verification Item 2: Registration Form (Verified state matching Figma) -->

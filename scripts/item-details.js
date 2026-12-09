@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const navUserBadge = document.getElementById("navUserBadge");
-  let currentUserDisplay = "Gabriel D.";
+  let currentUserDisplay = "Account";
 
   // 1. Load signed-in user badge if saved in localStorage
   const savedNewUser = localStorage.getItem("campushiram_new_user");
@@ -80,18 +80,20 @@ document.addEventListener("DOMContentLoaded", () => {
       : `No reviews yet · ${item.campus}`;
 
     const reviewsList = document.getElementById("reviewsList");
-    reviewsList.innerHTML = combinedReviews
-      .map((rev) => {
-        const courseText = rev.course ? ` &middot; ${escapeHTML(rev.course)}` : "";
-        const ratingText = rev.rating ? `<span class="review-rating-tag">(${Number(rev.rating).toFixed(1)} / 5)</span>` : "";
-        return `
-          <div class="review-entry">
-            <p class="reviewer-meta">${escapeHTML(rev.reviewer)}${courseText} ${ratingText}</p>
-            <p class="review-quote">&ldquo;${escapeHTML(rev.comment)}&rdquo;</p>
-          </div>
-        `;
-      })
-      .join("");
+    reviewsList.innerHTML = combinedReviews.length
+      ? combinedReviews
+          .map((rev) => {
+            const courseText = rev.course ? ` &middot; ${escapeHTML(rev.course)}` : "";
+            const ratingText = rev.rating ? `<span class="review-rating-tag">(${Number(rev.rating).toFixed(1)} / 5)</span>` : "";
+            return `
+              <div class="review-entry">
+                <p class="reviewer-meta">${escapeHTML(rev.reviewer)}${courseText} ${ratingText}</p>
+                <p class="review-quote">&ldquo;${escapeHTML(rev.comment)}&rdquo;</p>
+              </div>
+            `;
+          })
+          .join("")
+      : `<div class="empty-state-card">No peer reviews yet.</div>`;
   }
 
   function renderItemDetails(item) {
@@ -179,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const viewLenderVerifyBtn = document.getElementById("viewLenderVerifyBtn");
   if (viewLenderVerifyBtn) {
     viewLenderVerifyBtn.addEventListener("click", () => {
-      const ownerName = currentItem ? currentItem.owner_name : "Aleck E.";
+      const ownerName = currentItem ? currentItem.owner_name : "RTU Student";
       if (typeof window.openPeerVerificationModal === "function") {
         window.openPeerVerificationModal(ownerName, "borrower");
       }

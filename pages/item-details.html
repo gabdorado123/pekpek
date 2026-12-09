@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <base href="../" />
@@ -67,7 +67,7 @@
         </div>
 
         <a href="pages/notifications.html" class="nav-notif-link">Notifications</a>
-        <a href="pages/profile.html" class="user-pill" id="navUserBadge">Gabriel D.</a>
+        <a href="pages/profile.html" class="user-pill" id="navUserBadge">Account</a>
       </div>
     </div>
   </header>
@@ -89,33 +89,27 @@
           <div class="details-image-card">
             <img
               id="itemImage"
-              src="assets/loq-charger.png"
-              alt="LOQ Charger 170W"
-              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22240%22 viewBox=%220 0 320 240%22><rect width=%22320%22 height=%22240%22 fill=%22%23FFFFFF%22/><rect x=%2295%22 y=%2274%22 width=%22130%22 height=%2276%22 rx=%228%22 fill=%22%231E293B%22/><path d=%22M50 112 H95 M225 112 H270%22 stroke=%22%23334155%22 stroke-width=%228%22 stroke-linecap=%22round%22/><text x=%22160%22 y=%22188%22 font-family=%22Arial%22 font-size=%2214%22 fill=%22%2364748B%22 text-anchor=%22middle%22>170W Laptop Charger</text></svg>';"
+              src=""
+              alt="Item preview"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22240%22 viewBox=%220 0 320 240%22><rect width=%22320%22 height=%22240%22 fill=%22%23FFFFFF%22/><rect x=%2295%22 y=%2274%22 width=%22130%22 height=%2276%22 rx=%228%22 fill=%22%23E2E8F0%22/><text x=%22160%22 y=%22188%22 font-family=%22Arial%22 font-size=%2214%22 fill=%22%2364748B%22 text-anchor=%22middle%22>Item Photo</text></svg>';"
             />
           </div>
 
           <div class="about-item-section">
             <h2 class="about-item-title">About this item</h2>
             <div id="itemDescriptionList" class="about-item-copy">
-              <p>Perfect working condition. Need it back by Friday because of my multimedia project.</p>
-              <p>Comes with original cable.</p>
+              <p>Loading item description...</p>
             </div>
           </div>
 
 <div class="reviews-card">
             <div class="reviews-header">
-              <h3 class="reviews-heading" id="reviewsCountTitle">Peer reviews (12)</h3>
-              <span class="reviews-score" id="reviewsScore">4.9 / 5</span>
+              <h3 class="reviews-heading" id="reviewsCountTitle">Peer reviews (0)</h3>
+              <span class="reviews-score" id="reviewsScore">0.0 / 5</span>
             </div>
 
             <div id="reviewsList" class="reviews-list">
-              <div class="review-entry">
-                <p class="reviewer-meta">Rhian R. &middot; BSIT</p>
-                <p class="review-quote">
-                  &ldquo;Item works perfectly. The lender was on time during the meetup at the CBA building. Highly recommended!&rdquo;
-                </p>
-              </div>
+              <!-- Rendered dynamically by item-details.js -->
             </div>
 
             <!-- Write a Review Form -->
@@ -170,26 +164,26 @@
         <!-- Right Column: Booking & Lender Card -->
         <aside class="details-right">
           <div class="booking-summary-card">
-            <p class="details-meta" id="itemMeta">IT &amp; Tech &middot; Pasig Campus</p>
-            <h1 class="details-title" id="itemTitle">LOQ Charger 170W</h1>
-            <p class="details-price"><strong id="itemPrice">&#8369;50</strong> <span>/ day</span></p>
+            <p class="details-meta" id="itemMeta">&mdash;</p>
+            <h1 class="details-title" id="itemTitle">&mdash;</h1>
+            <p class="details-price"><strong id="itemPrice">&#8369;0</strong> <span>/ day</span></p>
 
             <div class="availability-box">
-              <p class="availability-status" id="itemStatus">Available to borrow</p>
-              <p class="availability-note" id="itemReturnNote">Please return by Friday, 24 April.</p>
+              <p class="availability-status" id="itemStatus">Checking availability...</p>
+              <p class="availability-note" id="itemReturnNote"></p>
             </div>
 
             <div class="lender-info-block">
-              <p class="lender-name" id="lenderName">Lent by Aleck E.</p>
-              <p class="lender-stats" id="lenderStats">4.9 / 5 &middot; 12 rentals &middot; Pasig Campus</p>
+              <p class="lender-name" id="lenderName">&mdash;</p>
+              <p class="lender-stats" id="lenderStats">&mdash;</p>
               <button type="button" id="viewLenderVerifyBtn" class="btn-link-inline">
                 View lender RTU ID &amp; verification
               </button>
             </div>
 
             <div class="booking-actions">
-              <a href="pages/book-item.html?id=1" id="bookNowBtn" class="btn btn-primary">Book now</a>
-              <a href="pages/messages.html?to=Aleck%20E.&item=1" id="messageLenderBtn" class="btn btn-outline">Message lender</a>
+              <a href="pages/book-item.html" id="bookNowBtn" class="btn btn-primary">Book now</a>
+              <a href="pages/messages.html" id="messageLenderBtn" class="btn btn-outline">Message lender</a>
             </div>
 
             <p class="booking-helper-note">
