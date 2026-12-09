@@ -4,7 +4,10 @@ CampusHiram is a web-based rental platform exclusively designed for Rizal Techno
 University (RTU) students. It provides a convenient way to borrow and lend items within the
 campus instead of purchasing things they may only need temporarily. Through the website,
 students can browse item categories, search for available items, view rental prices, and book
-items for their preferred rental period.
+items for their preferred rental period. They can also offer their own belongings for rent by
+uploading item details and setting their preferred prices. The system also includes notifications
+and messaging features to provide booking updates and help students arrange meetups inside
+the campus.
 
 ## Requirements
 
